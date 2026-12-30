@@ -1,0 +1,510 @@
+.practice-container {
+    min-height: 100vh;
+    background: #f5f7fc;
+    color: #202b45;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* NAVBAR */
+
+.practice-navbar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e9ecf3;
+    box-shadow: 0 3px 15px rgba(20, 30, 60, 0.04);
+}
+
+.practice-navbar h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    color: #5546c7;
+    letter-spacing: -0.6px;
+}
+
+.practice-navbar button {
+    padding: 11px 19px;
+    border: 1px solid #e1e3ef;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #46516a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.practice-navbar button:hover {
+    background: #5546c7;
+    border-color: #5546c7;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+.practice-content {
+    max-width: 1150px;
+    width: 92%;
+    margin: 0 auto;
+    padding: 55px 0 80px;
+}
+
+/* PAGE HEADER */
+
+.practice-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.practice-tag {
+    display: inline-block;
+    padding: 8px 17px;
+    border-radius: 30px;
+    background: #eeecff;
+    color: #5546c7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.practice-header h1 {
+    margin: 19px 0 12px;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: #1d2740;
+}
+
+.practice-header p {
+    margin: 0;
+    color: #7b8499;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* SECTION */
+
+.practice-section {
+    margin-bottom: 45px;
+    scroll-margin-top: 25px;
+}
+
+.practice-section > h2 {
+    margin: 0 0 9px;
+    color: #222d46;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.practice-description {
+    margin: 0 0 25px;
+    color: #828ba0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SUBJECT GRID */
+
+.practice-subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.practice-subject-card {
+    position: relative;
+    min-height: 225px;
+    padding: 25px 20px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1.5px solid #e9ebf3;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.practice-subject-card:hover {
+    transform: translateY(-5px);
+    border-color: #bcb4ff;
+    box-shadow: 0 12px 30px rgba(75, 61, 180, 0.09);
+}
+
+.practice-subject-card:focus-visible,
+.practice-level-card:focus-visible {
+    outline: 3px solid #a99fff;
+    outline-offset: 3px;
+}
+
+/* SELECTED SUBJECT */
+
+.practice-subject-card.selected {
+    border: 2px solid #6656d8;
+    background: linear-gradient(145deg, #f5f3ff, #ffffff);
+    box-shadow: 0 8px 25px rgba(102, 86, 216, 0.12);
+}
+
+.practice-subject-card > h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    margin: 0 0 17px;
+    border-radius: 14px;
+    background: #f0efff;
+    font-size: 28px;
+}
+
+.practice-subject-card h3 {
+    margin: 0 0 10px;
+    color: #26314b;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.practice-subject-card p {
+    min-height: 42px;
+    margin: 0 0 17px;
+    color: #828ba0;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.practice-subject-card small {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #f2f3f8;
+    color: #68738b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.practice-subject-card.selected small {
+    background: #e8e4ff;
+    color: #5546c7;
+}
+
+/* SELECTED LABEL */
+
+.practice-selected {
+    display: inline-block;
+    margin-top: 12px;
+    color: #5546c7;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* DIFFICULTY GRID */
+
+.practice-level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.practice-level-card {
+    position: relative;
+    min-height: 155px;
+    padding: 27px 23px;
+    background: #ffffff;
+    border: 1.5px solid #e7e9f1;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.practice-level-card:hover {
+    transform: translateY(-4px);
+    border-color: #bcb4ff;
+    box-shadow: 0 10px 25px rgba(75, 61, 180, 0.08);
+}
+
+.practice-level-card h3 {
+    margin: 0 0 12px;
+    color: #29344e;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.practice-level-card p {
+    margin: 0;
+    color: #828ba0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.practice-level-card.selected {
+    border: 2px solid #6656d8;
+    background: #f5f3ff;
+    box-shadow: 0 8px 22px rgba(102, 86, 216, 0.10);
+}
+
+.practice-level-card.selected h3 {
+    color: #5546c7;
+}
+
+/* CONTINUE BUTTON */
+
+.practice-continue {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.practice-continue button {
+    min-width: 265px;
+    padding: 15px 24px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6656d8, #5140bd);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 16px rgba(85, 70, 199, 0.18);
+}
+
+.practice-continue button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(85, 70, 199, 0.28);
+}
+
+.practice-continue button:disabled {
+    background: #c7c8d5;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    .practice-subject-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .practice-content {
+        padding-top: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .practice-navbar {
+        height: 68px;
+        padding: 0 5%;
+    }
+
+    .practice-navbar h2 {
+        font-size: 18px;
+    }
+
+    .practice-navbar button {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .practice-content {
+        width: 90%;
+        padding: 35px 0 55px;
+    }
+
+    .practice-header {
+        margin-bottom: 38px;
+    }
+
+    .practice-header h1 {
+        font-size: 28px;
+    }
+
+    .practice-header p {
+        font-size: 13px;
+    }
+
+    .practice-section > h2 {
+        font-size: 19px;
+    }
+
+    .practice-subject-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .practice-subject-card {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .practice-subject-card p {
+        min-height: auto;
+    }
+
+    .practice-level-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .practice-level-card {
+        min-height: auto;
+        padding: 22px;
+    }
+
+    .practice-continue {
+        justify-content: stretch;
+    }
+
+    .practice-continue button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+.practice-container {
+    background: #0b1120;
+    color: #f1f5f9;
+}
+
+/* Navbar */
+
+.practice-navbar {
+    background: #111827;
+    border-bottom: 1px solid #293548;
+    box-shadow: none;
+}
+
+.practice-navbar h2 {
+    color: #818cf8;
+}
+
+.practice-navbar button {
+    background: #1e293b;
+    border: 1px solid #293548;
+    color: #e2e8f0;
+}
+
+.practice-navbar button:hover {
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: white;
+}
+
+/* Main heading */
+
+.practice-tag {
+    background: #25234b;
+    color: #a5b4fc;
+}
+
+.practice-header h1 {
+    color: #f1f5f9;
+}
+
+.practice-header p,
+.practice-description {
+    color: #94a3b8;
+}
+
+/* Section headings */
+
+.practice-section > h2 {
+    color: #f1f5f9;
+}
+
+/* Subject cards */
+
+.practice-subject-card {
+    background: #111827;
+    border: 1px solid #293548;
+}
+
+.practice-subject-card:hover {
+    background: #172033;
+    border-color: #6366f1;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.12);
+}
+
+.practice-subject-card h3 {
+    color: #f1f5f9;
+}
+
+.practice-subject-card p {
+    color: #94a3b8;
+}
+
+.practice-subject-card > h2 {
+    background: #25234b;
+}
+
+.practice-subject-card small {
+    background: #1e293b;
+    color: #a5b4fc;
+}
+
+.practice-subject-card.selected {
+    background: #191b38;
+    border: 2px solid #6366f1;
+}
+
+.practice-subject-card.selected small {
+    background: #302c62;
+    color: #c7d2fe;
+}
+
+/* Difficulty cards */
+
+.practice-level-card {
+    background: #111827;
+    border: 1px solid #293548;
+}
+
+.practice-level-card:hover {
+    background: #172033;
+    border-color: #6366f1;
+}
+
+.practice-level-card h3 {
+    color: #f1f5f9;
+}
+
+.practice-level-card p {
+    color: #94a3b8;
+}
+
+.practice-level-card.selected {
+    background: #191b38;
+    border: 2px solid #6366f1;
+}
+
+.practice-level-card.selected h3 {
+    color: #a5b4fc;
+}
+
+/* Selected label */
+
+.practice-selected {
+    color: #a5b4fc;
+}
+
+/* Continue button */
+
+.practice-continue button {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.2);
+}
+
+.practice-continue button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+}
+
+.practice-continue button:disabled {
+    background: #374151;
+    color: #9ca3af;
+}

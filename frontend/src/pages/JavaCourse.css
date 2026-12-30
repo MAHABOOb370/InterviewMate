@@ -1,0 +1,111 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.java-course-container {
+    min-height: 100vh;
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+.java-course-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #172554;
+    color: white;
+}
+
+.java-course-navbar button {
+    padding: 10px 18px;
+    border: 1px solid #ffffff70;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.java-course-header {
+    text-align: center;
+    padding: 65px 20px 40px;
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+}
+
+.java-course-header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.java-course-header p {
+    font-size: 17px;
+    color: #dbeafe;
+}
+
+.java-levels-container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.java-level-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0f172a12;
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.java-level-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #0f172a20;
+}
+
+.java-level-card h2 {
+    color: #1d4ed8;
+    margin-bottom: 15px;
+}
+
+.java-level-card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.java-level-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.java-level-card button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 850px) {
+    .java-levels-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .java-levels-container {
+        grid-template-columns: 1fr;
+    }
+
+    .java-course-header h1 {
+        font-size: 28px;
+    }
+}
