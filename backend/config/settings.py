@@ -86,6 +86,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # DATABASE - MYSQL
 
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -96,6 +97,17 @@ DATABASES = {
         'PORT': os.getenv('DB_PORT', '3306'),
     }
 }
+
+# Use the Linux system CA certificate bundle when available.
+# This enables TLS certificate verification on Render.
+CA_CERTIFICATE = Path('/etc/ssl/certs/ca-certificates.crt')
+
+if CA_CERTIFICATE.exists():
+    DATABASES['default']['OPTIONS'] = {
+        'ssl': {
+            'ca': str(CA_CERTIFICATE),
+        }
+    }
 
 
 # PASSWORD VALIDATION
