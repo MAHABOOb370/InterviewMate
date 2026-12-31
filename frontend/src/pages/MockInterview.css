@@ -1,0 +1,1450 @@
+
+/* MAIN PAGE */
+
+.mock-interview-page {
+    min-height: 100vh;
+    background: #0b1120;
+    color: #f1f5f9;
+    padding-bottom: 12px;
+}
+
+.mock-interview-page * {
+    box-sizing: border-box;
+}
+
+/* NAVBAR */
+
+.mock-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    background: #111827;
+    border-bottom: 1px solid #293548;
+}
+
+.mock-navbar h2 {
+    margin: 0;
+    color: #a5b4fc;
+    font-size: 20px;
+}
+
+.mock-back-button {
+    padding: 8px 15px;
+    color: #e2e8f0;
+    background: #1e293b;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mock-back-button:hover {
+    background: #334155;
+}
+
+/* MAIN CONTAINER */
+
+.mock-interview-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 15px 25px 12px;
+}
+
+/* HEADER */
+
+.mock-interview-header {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.mock-tag {
+    display: inline-block;
+    padding: 5px 13px;
+    background: #1e1b4b;
+    border: 1px solid #3730a3;
+    border-radius: 30px;
+    color: #a5b4fc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.mock-interview-header h1 {
+    margin: 9px 0 5px;
+    color: #f8fafc;
+    font-size: 29px;
+}
+
+.mock-interview-header p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* SECTIONS */
+
+.mock-selection-section {
+    margin-bottom: 17px;
+}
+
+.mock-section-heading {
+    margin-bottom: 10px;
+}
+
+.mock-section-heading span {
+    color: #818cf8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.mock-section-heading h2 {
+    margin: 4px 0;
+    color: #f1f5f9;
+    font-size: 18px;
+}
+
+.mock-section-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* SUBJECT GRID */
+
+.mock-subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mock-subject-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 76px;
+    padding: 11px 13px;
+    background: #111827;
+    border: 1px solid #293548;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mock-subject-card:hover {
+    transform: translateY(-2px);
+    border-color: #6366f1;
+    background: #172033;
+}
+
+.mock-subject-card.selected {
+    background: #1e1b4b;
+    border: 2px solid #818cf8;
+}
+
+.mock-subject-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    background: #1e293b;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.mock-subject-info {
+    min-width: 0;
+}
+
+.mock-subject-info h3 {
+    margin: 0 0 4px;
+    color: #f1f5f9;
+    font-size: 13px;
+}
+
+.mock-subject-info p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.mock-selected-mark {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    background: #6366f1;
+    border-radius: 50%;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* INTERVIEW MODE */
+
+.mock-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.mock-mode-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 76px;
+    padding: 12px 17px;
+    background: #111827;
+    border: 1px solid #293548;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mock-mode-card:hover {
+    transform: translateY(-2px);
+    border-color: #6366f1;
+}
+
+.mock-mode-card.selected {
+    background: #1e1b4b;
+    border: 2px solid #818cf8;
+}
+
+.mock-mode-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 43px;
+    height: 43px;
+    background: #1e293b;
+    border-radius: 11px;
+    font-size: 23px;
+}
+
+.mock-mode-card h3 {
+    margin: 0 0 4px;
+    color: #f1f5f9;
+    font-size: 15px;
+}
+
+.mock-mode-card p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* INFORMATION CARD */
+
+.mock-info-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 11px 15px;
+    background: #111827;
+    border: 1px solid #293548;
+    border-left: 4px solid #6366f1;
+    border-radius: 10px;
+}
+
+.mock-info-icon {
+    font-size: 23px;
+}
+
+.mock-info-card h3 {
+    margin: 0 0 3px;
+    color: #e0e7ff;
+    font-size: 14px;
+}
+
+.mock-info-card p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.mock-info-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 6px;
+}
+
+.mock-info-points span {
+    color: #a5b4fc;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* START BUTTON */
+
+.mock-start-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    text-align: center;
+}
+
+.mock-start-section p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.mock-start-button {
+    min-width: 240px;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mock-start-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+}
+
+.mock-start-button:disabled {
+    background: #334155;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.mock-subject-card:focus-visible,
+.mock-mode-card:focus-visible,
+.mock-back-button:focus-visible,
+.mock-start-button:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+/* SMALL DESKTOP / TABLET */
+
+@media (max-width: 950px) {
+    .mock-interview-container {
+        padding: 20px;
+    }
+
+    .mock-subject-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .mock-navbar {
+        padding: 13px 15px;
+    }
+
+    .mock-navbar h2 {
+        font-size: 17px;
+    }
+
+    .mock-back-button {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .mock-interview-container {
+        padding: 22px 15px;
+    }
+
+    .mock-interview-header {
+        margin-bottom: 22px;
+    }
+
+    .mock-interview-header h1 {
+        font-size: 25px;
+    }
+
+    .mock-interview-header p {
+        font-size: 12px;
+    }
+
+    .mock-selection-section {
+        margin-bottom: 22px;
+    }
+
+    .mock-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .mock-subject-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .mock-subject-card {
+        min-height: 75px;
+    }
+
+    .mock-mode-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .mock-mode-card {
+        min-height: 78px;
+        padding: 13px;
+    }
+
+    .mock-info-card {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .mock-info-points {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .mock-start-button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (min-width: 951px) and (max-height: 750px) {
+    .mock-navbar {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .mock-interview-container {
+        padding-top: 9px;
+    }
+
+    .mock-interview-header {
+        margin-bottom: 10px;
+    }
+
+    .mock-interview-header h1 {
+        font-size: 25px;
+        margin: 5px 0;
+    }
+
+    .mock-selection-section {
+        margin-bottom: 10px;
+    }
+
+    .mock-subject-card {
+        min-height: 65px;
+        padding: 8px 11px;
+    }
+
+    .mock-mode-card {
+        min-height: 65px;
+        padding: 9px 13px;
+    }
+
+    .mock-info-card {
+        padding: 8px 12px;
+    }
+
+    .mock-start-section {
+        margin-top: 8px;
+    }
+
+    .mock-start-button {
+        padding: 10px 22px;
+    }
+}
+
+/* FINAL DESKTOP ONE-SCREEN REFINEMENT */
+
+@media (min-width: 951px) {
+    .mock-interview-page {
+        min-height: 100vh;
+        padding-bottom: 5px;
+    }
+
+    .mock-navbar {
+        padding: 9px 3%;
+    }
+
+    .mock-interview-container {
+        max-width: 1500px;
+        padding: 8px 20px;
+    }
+
+    .mock-interview-header {
+        margin-bottom: 12px;
+    }
+
+    .mock-interview-header h1 {
+        margin: 5px 0;
+        font-size: 27px;
+    }
+
+    .mock-interview-header p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .mock-tag {
+        padding: 4px 12px;
+        font-size: 9px;
+    }
+
+    .mock-selection-section {
+        margin-bottom: 12px;
+    }
+
+    .mock-section-heading {
+        margin-bottom: 8px;
+    }
+
+    .mock-section-heading h2 {
+        margin: 3px 0;
+        font-size: 17px;
+    }
+
+    .mock-section-heading p {
+        font-size: 11px;
+    }
+
+    .mock-subject-grid {
+        gap: 8px;
+    }
+
+    .mock-subject-card {
+        min-height: 66px;
+        padding: 8px 12px;
+        gap: 10px;
+    }
+
+    .mock-subject-icon {
+        min-width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    .mock-subject-info h3 {
+        font-size: 12px;
+        margin-bottom: 3px;
+    }
+
+    .mock-subject-info p {
+        font-size: 10px;
+    }
+
+    .mock-mode-grid {
+        gap: 12px;
+    }
+
+    .mock-mode-card {
+        min-height: 66px;
+        padding: 9px 14px;
+        gap: 12px;
+    }
+
+    .mock-mode-icon {
+        min-width: 40px;
+        height: 40px;
+        font-size: 21px;
+    }
+
+    .mock-mode-card h3 {
+        font-size: 14px;
+        margin-bottom: 3px;
+    }
+
+    .mock-mode-card p {
+        font-size: 10px;
+    }
+
+    .mock-info-card {
+        margin-top: 7px;
+        padding: 8px 12px;
+        gap: 10px;
+    }
+
+    .mock-info-icon {
+        font-size: 20px;
+    }
+
+    .mock-info-card h3 {
+        font-size: 13px;
+        margin-bottom: 2px;
+    }
+
+    .mock-info-card p {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .mock-info-points {
+        gap: 12px;
+        margin-top: 4px;
+    }
+
+    .mock-info-points span {
+        font-size: 9px;
+    }
+
+    .mock-start-section {
+        margin-top: 9px;
+        gap: 5px;
+    }
+
+    .mock-start-section p {
+        font-size: 10px;
+    }
+
+    .mock-start-button {
+        min-width: 230px;
+        padding: 10px 22px;
+        font-size: 13px;
+    }
+}
+
+/* EXTRA COMPACT FOR SHORT DESKTOP SCREENS */
+
+@media (min-width: 951px) and (max-height: 750px) {
+    .mock-navbar {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .mock-interview-container {
+        padding-top: 5px;
+    }
+
+    .mock-interview-header {
+        margin-bottom: 8px;
+    }
+
+    .mock-interview-header h1 {
+        font-size: 24px;
+    }
+
+    .mock-selection-section {
+        margin-bottom: 8px;
+    }
+
+    .mock-subject-card {
+        min-height: 59px;
+    }
+
+    .mock-mode-card {
+        min-height: 58px;
+    }
+
+    .mock-info-card {
+        padding: 6px 10px;
+    }
+
+    .mock-start-section {
+        margin-top: 6px;
+    }
+
+    .mock-start-button {
+        padding: 8px 20px;
+    }
+}
+
+/* MAIN PAGE */
+
+.mock-interview-page {
+    min-height: 100vh;
+    background: #0b1120;
+    color: #f1f5f9;
+    padding-bottom: 25px;
+}
+
+.mock-interview-page * {
+    box-sizing: border-box;
+}
+
+/* NAVBAR */
+
+.mock-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 4%;
+    background: #111827;
+    border-bottom: 1px solid #293548;
+}
+
+.mock-navbar h2 {
+    margin: 0;
+    color: #a5b4fc;
+    font-size: 21px;
+}
+
+.mock-back-button {
+    padding: 9px 16px;
+    color: #e2e8f0;
+    background: #1e293b;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mock-back-button:hover {
+    background: #334155;
+}
+
+/* MAIN CONTAINER */
+
+.mock-interview-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 22px 25px;
+}
+
+/* HEADER */
+
+.mock-interview-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.mock-tag {
+    display: inline-block;
+    padding: 7px 15px;
+    background: #1e1b4b;
+    border: 1px solid #3730a3;
+    border-radius: 30px;
+    color: #a5b4fc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.mock-interview-header h1 {
+    margin: 12px 0 7px;
+    color: #f8fafc;
+    font-size: 32px;
+}
+
+.mock-interview-header p {
+    margin: 0 auto;
+    max-width: 650px;
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SECTION HEADING */
+
+.mock-section-heading {
+    margin-bottom: 18px;
+}
+
+.mock-section-heading span {
+    color: #818cf8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.mock-section-heading h2 {
+    margin: 6px 0;
+    color: #f1f5f9;
+    font-size: 22px;
+}
+
+.mock-section-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* SUBJECT SECTION */
+
+.mock-selection-section {
+    width: 100%;
+}
+
+.mock-subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* SUBJECT CARDS */
+
+.mock-subject-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 105px;
+    padding: 17px;
+    text-align: left;
+    background: #111827;
+    border: 1px solid #293548;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mock-subject-card:hover {
+    transform: translateY(-3px);
+    border-color: #818cf8;
+    background: #172033;
+}
+
+.mock-subject-card:active {
+    transform: scale(0.98);
+}
+
+.mock-subject-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: #1e293b;
+    border-radius: 12px;
+    font-size: 27px;
+}
+
+.mock-subject-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mock-subject-info h3 {
+    margin: 0 0 7px;
+    color: #f1f5f9;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mock-subject-info p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mock-card-arrow {
+    color: #818cf8;
+    font-size: 20px;
+    font-weight: 700;
+    opacity: 0;
+    transition: 0.2s;
+}
+
+.mock-subject-card:hover .mock-card-arrow {
+    opacity: 1;
+}
+
+/* SUBJECT SELECTION NOTE */
+
+.mock-selection-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 19px;
+    padding: 12px 16px;
+    background: #111827;
+    border: 1px solid #293548;
+    border-radius: 9px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* MODE STEP */
+
+.mock-mode-step {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: mockFadeIn 0.3s ease;
+}
+
+@keyframes mockFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mock-step-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.mock-step-top .mock-section-heading {
+    margin-bottom: 0;
+}
+
+.mock-change-subject {
+    flex-shrink: 0;
+    padding: 10px 15px;
+    background: #1e293b;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    color: #c7d2fe;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mock-change-subject:hover {
+    background: #334155;
+    border-color: #818cf8;
+}
+
+/* SELECTED SUBJECT */
+
+.mock-selected-subject {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding: 13px 18px;
+    background: #1e1b4b;
+    border: 1px solid #4338ca;
+    border-radius: 10px;
+}
+
+.mock-selected-subject span {
+    color: #a5b4fc;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mock-selected-subject h3 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 16px;
+}
+
+/* INTERVIEW MODE GRID */
+
+.mock-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.mock-mode-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 145px;
+    padding: 25px;
+    text-align: left;
+    background: #111827;
+    border: 1px solid #293548;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mock-mode-card:hover {
+    transform: translateY(-3px);
+    border-color: #6366f1;
+    background: #172033;
+}
+
+.mock-mode-card.selected {
+    background: #1e1b4b;
+    border: 2px solid #818cf8;
+}
+
+.mock-mode-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    background: #1e293b;
+    border-radius: 14px;
+    font-size: 31px;
+}
+
+.mock-mode-info {
+    flex: 1;
+}
+
+.mock-mode-info h3 {
+    margin: 0 0 8px;
+    color: #f1f5f9;
+    font-size: 19px;
+}
+
+.mock-mode-info p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* SELECTED CHECK MARK */
+
+.mock-selected-mark {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    background: #6366f1;
+    border-radius: 50%;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* AI INFORMATION */
+
+.mock-info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+    padding: 17px 20px;
+    background: #111827;
+    border: 1px solid #293548;
+    border-left: 4px solid #6366f1;
+    border-radius: 11px;
+}
+
+.mock-info-icon {
+    flex-shrink: 0;
+    font-size: 29px;
+}
+
+.mock-info-card h3 {
+    margin: 0 0 6px;
+    color: #e0e7ff;
+    font-size: 16px;
+}
+
+.mock-info-card p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mock-info-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.mock-info-points span {
+    color: #a5b4fc;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* START BUTTON */
+
+.mock-start-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    text-align: center;
+    animation: mockFadeIn 0.3s ease;
+}
+
+.mock-start-section p {
+    margin: 0;
+    color: #a5b4fc;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mock-start-button {
+    min-width: 270px;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mock-start-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+}
+
+/* ACCESSIBILITY */
+
+.mock-subject-card:focus-visible,
+.mock-mode-card:focus-visible,
+.mock-back-button:focus-visible,
+.mock-change-subject:focus-visible,
+.mock-start-button:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .mock-subject-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mock-interview-container {
+        padding: 22px 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .mock-navbar {
+        padding: 13px 15px;
+    }
+
+    .mock-navbar h2 {
+        font-size: 17px;
+    }
+
+    .mock-back-button {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .mock-interview-container {
+        padding: 22px 15px;
+    }
+
+    .mock-interview-header {
+        margin-bottom: 23px;
+    }
+
+    .mock-interview-header h1 {
+        font-size: 25px;
+    }
+
+    .mock-interview-header p {
+        font-size: 12px;
+    }
+
+    .mock-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .mock-subject-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .mock-subject-card {
+        min-height: 88px;
+        padding: 14px;
+    }
+
+    .mock-subject-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 24px;
+    }
+
+    .mock-subject-info h3 {
+        font-size: 14px;
+    }
+
+    .mock-subject-info p {
+        font-size: 11px;
+    }
+
+    .mock-step-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mock-selected-subject {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .mock-mode-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .mock-mode-card {
+        min-height: 110px;
+        padding: 18px;
+    }
+
+    .mock-mode-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+    }
+
+    .mock-mode-info h3 {
+        font-size: 16px;
+    }
+
+    .mock-mode-info p {
+        font-size: 11px;
+    }
+
+    .mock-info-card {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .mock-info-points {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .mock-start-button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* STEP 02 - FIT START BUTTON ON DESKTOP SCREEN */
+
+@media (min-width: 951px) {
+
+    /* Main page */
+    .mock-interview-page {
+        min-height: 100vh;
+        padding-bottom: 8px;
+    }
+
+    /* Navbar */
+    .mock-navbar {
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    /* Main content */
+    .mock-interview-container {
+        padding-top: 12px;
+        padding-bottom: 10px;
+    }
+
+    /* Header */
+    .mock-interview-header {
+        margin-bottom: 15px;
+    }
+
+    .mock-tag {
+        padding: 5px 13px;
+        font-size: 9px;
+    }
+
+    .mock-interview-header h1 {
+        margin: 7px 0 5px;
+        font-size: 27px;
+    }
+
+    .mock-interview-header p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    /* Step 02 */
+    .mock-mode-step {
+        max-width: 1050px;
+    }
+
+    .mock-step-top {
+        margin-bottom: 12px;
+    }
+
+    .mock-section-heading {
+        margin-bottom: 10px;
+    }
+
+    .mock-section-heading h2 {
+        margin: 4px 0;
+        font-size: 20px;
+    }
+
+    .mock-section-heading p {
+        font-size: 12px;
+    }
+
+    .mock-change-subject {
+        padding: 8px 13px;
+    }
+
+    /* Selected subject */
+    .mock-selected-subject {
+        margin-bottom: 13px;
+        padding: 9px 15px;
+    }
+
+    .mock-selected-subject h3 {
+        font-size: 15px;
+    }
+
+    /* Interview mode cards */
+    .mock-mode-grid {
+        gap: 15px;
+    }
+
+    .mock-mode-card {
+        min-height: 105px;
+        padding: 17px;
+        gap: 15px;
+    }
+
+    .mock-mode-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 25px;
+    }
+
+    .mock-mode-info h3 {
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+
+    .mock-mode-info p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* AI information */
+    .mock-info-card {
+        margin-top: 13px;
+        padding: 11px 15px;
+        gap: 12px;
+    }
+
+    .mock-info-icon {
+        font-size: 23px;
+    }
+
+    .mock-info-card h3 {
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .mock-info-card p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .mock-info-points {
+        gap: 15px;
+        margin-top: 6px;
+    }
+
+    .mock-info-points span {
+        font-size: 10px;
+    }
+
+    /* Start button */
+    .mock-start-section {
+        margin-top: 13px;
+        gap: 7px;
+    }
+
+    .mock-start-section p {
+        font-size: 11px;
+    }
+
+    .mock-start-button {
+        min-width: 260px;
+        padding: 11px 24px;
+        font-size: 14px;
+    }
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (min-width: 951px) and (max-height: 750px) {
+
+    .mock-navbar {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .mock-interview-container {
+        padding-top: 7px;
+    }
+
+    .mock-interview-header {
+        margin-bottom: 9px;
+    }
+
+    .mock-interview-header h1 {
+        font-size: 24px;
+    }
+
+    .mock-selected-subject {
+        margin-bottom: 9px;
+    }
+
+    .mock-mode-card {
+        min-height: 85px;
+    }
+
+    .mock-info-card {
+        margin-top: 9px;
+        padding: 8px 12px;
+    }
+
+    .mock-start-section {
+        margin-top: 8px;
+    }
+
+    .mock-start-button {
+        padding: 9px 22px;
+    }
+}
