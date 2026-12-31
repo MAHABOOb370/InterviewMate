@@ -11,4 +11,7 @@ python manage.py collectstatic --noinput
 echo "Running database migrations..."
 python manage.py migrate --fake-initial --noinput
 
+echo "Importing interview questions..."
+python manage.py import_interview_questions
+
 echo "Build completed successfully!"
