@@ -26,7 +26,6 @@ function PerformanceReports() {
     const [selectedSubject, setSelectedSubject] = useState("All");
     const [selectedLevel, setSelectedLevel] = useState("All");
 
-    // Fetch quiz attempts, lesson progress and mock interview history
     useEffect(() => {
         const fetchReports = async () => {
             try {
@@ -40,31 +39,53 @@ function PerformanceReports() {
 
                 const [
                     quizResponse,
+                    practiceResponse,
                     progressResponse,
                     mockResponse
                 ] = await Promise.all([
                     API.get("learning/quizzes/", config),
+                    API.get("practice-tests/history/", config),
                     API.get("learning/progress/", config),
                     API.get("mock-interview/history/", config)
                 ]);
 
-                setQuizAttempts(
-                    Array.isArray(quizResponse.data)
-                        ? quizResponse.data
-                        : quizResponse.data.results || []
-                );
+                const getArray = (response) => {
+                    if (Array.isArray(response.data)) {
+                        return response.data;
+                    }
 
-                setLessonProgress(
-                    Array.isArray(progressResponse.data)
-                        ? progressResponse.data
-                        : progressResponse.data.results || []
-                );
+                    return response.data?.results || [];
+                };
 
-                setMockInterviewHistory(
-                    Array.isArray(mockResponse.data)
-                        ? mockResponse.data
-                        : mockResponse.data.results || []
-                );
+                const learningAttempts = getArray(quizResponse);
+
+                // Fetch completed Practice Test attempts.
+                const practiceAttempts = getArray(practiceResponse)
+                    .filter((attempt) => attempt.status === "completed")
+                    .map((attempt) => ({
+                        id: `practice-${attempt.id}`,
+                        quiz_name: `${attempt.subject} - ${attempt.level} Practice Test`,
+                        subject: attempt.subject,
+                        level: attempt.level,
+                        score: attempt.score,
+                        total_questions: attempt.total_questions,
+                        percentage: attempt.percentage,
+                        attempted_at: attempt.completed_at || attempt.started_at,
+                        attempt_type: "Practice Test"
+                    }));
+
+                // Combine Learning Center quizzes and Practice Tests.
+                const combinedAttempts = [
+                    ...learningAttempts.map((attempt) => ({
+                        ...attempt,
+                        attempt_type: "Learning Quiz"
+                    })),
+                    ...practiceAttempts
+                ];
+
+                setQuizAttempts(combinedAttempts);
+                setLessonProgress(getArray(progressResponse));
+                setMockInterviewHistory(getArray(mockResponse));
 
             } catch (err) {
                 console.error("Reports error:", err);
@@ -76,7 +97,6 @@ function PerformanceReports() {
                 } else {
                     setError("Unable to load performance reports.");
                 }
-
             } finally {
                 setLoading(false);
             }
@@ -85,7 +105,7 @@ function PerformanceReports() {
         fetchReports();
     }, [navigate]);
 
-    // Filter quiz attempts
+    // Filter quiz and practice test attempts.
     const filteredQuizAttempts = quizAttempts.filter((attempt) => {
         const subjectMatch =
             selectedSubject === "All" ||
@@ -98,74 +118,14 @@ function PerformanceReports() {
         return subjectMatch && levelMatch;
     });
 
-    // Sort quiz attempts: newest first
+    // Sort attempts by newest first.
     const sortedQuizAttempts = [...filteredQuizAttempts].sort(
         (a, b) =>
             new Date(b.attempted_at).getTime() -
             new Date(a.attempted_at).getTime()
     );
 
-    // Filter mock interview history
-    const filteredMockInterviews = mockInterviewHistory.filter((session) => {
-        const subjectMatch =
-            selectedSubject === "All" ||
-            session.subject === selectedSubject;
-
-        const levelMatch =
-            selectedLevel === "All" ||
-            session.level === selectedLevel;
-
-        return subjectMatch && levelMatch;
-    });
-
-    // Sort mock interviews: newest first
-    const sortedMockInterviews = [...filteredMockInterviews].sort(
-        (a, b) =>
-            new Date(b.completed_at).getTime() -
-            new Date(a.completed_at).getTime()
-    );
-
-    // Mock interview summary calculations
-    const totalMockInterviews = sortedMockInterviews.length;
-
-    const averageMockScore = totalMockInterviews > 0
-        ? (
-            sortedMockInterviews.reduce(
-                (total, session) =>
-                    total + Number(session.percentage || 0),
-                0
-            ) / totalMockInterviews
-        ).toFixed(1)
-        : "0.0";
-
-    const bestMockScore = totalMockInterviews > 0
-        ? Math.max(
-            ...sortedMockInterviews.map(
-                (session) => Number(session.percentage || 0)
-            )
-        ).toFixed(1)
-        : "0.0";
-
-    const latestMockScore = totalMockInterviews > 0
-        ? Number(
-            sortedMockInterviews[0].percentage || 0
-        ).toFixed(1)
-        : "0.0";
-
-    // Filter lesson progress
-    const filteredLessonProgress = lessonProgress.filter((lesson) => {
-        const subjectMatch =
-            selectedSubject === "All" ||
-            lesson.subject === selectedSubject;
-
-        const levelMatch =
-            selectedLevel === "All" ||
-            lesson.level === selectedLevel;
-
-        return subjectMatch && levelMatch;
-    });
-
-    // Quiz summary calculations
+    // Quiz summary calculations.
     const totalAttempts = sortedQuizAttempts.length;
 
     const averageScore = totalAttempts > 0
@@ -187,35 +147,87 @@ function PerformanceReports() {
         : "0.0";
 
     const latestScore = totalAttempts > 0
-        ? Number(
-            sortedQuizAttempts[0].percentage || 0
+        ? Number(sortedQuizAttempts[0].percentage || 0).toFixed(1)
+        : "0.0";
+
+    // Mock interview history.
+    const filteredMockInterviews = mockInterviewHistory.filter((session) => {
+        const subjectMatch =
+            selectedSubject === "All" ||
+            session.subject === selectedSubject;
+
+        const levelMatch =
+            selectedLevel === "All" ||
+            session.level === selectedLevel;
+
+        return subjectMatch && levelMatch;
+    });
+
+    const sortedMockInterviews = [...filteredMockInterviews].sort(
+        (a, b) =>
+            new Date(b.completed_at).getTime() -
+            new Date(a.completed_at).getTime()
+    );
+
+    const totalMockInterviews = sortedMockInterviews.length;
+
+    const averageMockScore = totalMockInterviews > 0
+        ? (
+            sortedMockInterviews.reduce(
+                (total, session) =>
+                    total + Number(session.percentage || 0),
+                0
+            ) / totalMockInterviews
         ).toFixed(1)
         : "0.0";
 
-    // Chart data: oldest to newest
-    const chartData = [...sortedQuizAttempts]
-        .reverse()
-        .map((attempt, index) => ({
-            attempt: `Attempt ${index + 1}`,
-            score: Number(attempt.percentage || 0),
-            quiz: attempt.quiz_name,
-            date: new Date(attempt.attempted_at).toLocaleString()
-        }));
+    const bestMockScore = totalMockInterviews > 0
+        ? Math.max(
+            ...sortedMockInterviews.map(
+                (session) => Number(session.percentage || 0)
+            )
+        ).toFixed(1)
+        : "0.0";
 
-    // Lesson progress calculations
-    // Both values now use the same filtered lesson records.
+    const latestMockScore = totalMockInterviews > 0
+        ? Number(sortedMockInterviews[0].percentage || 0).toFixed(1)
+        : "0.0";
+
+    // Lesson progress.
+    const filteredLessonProgress = lessonProgress.filter((lesson) => {
+        const subjectMatch =
+            selectedSubject === "All" ||
+            lesson.subject === selectedSubject;
+
+        const levelMatch =
+            selectedLevel === "All" ||
+            lesson.level === selectedLevel;
+
+        return subjectMatch && levelMatch;
+    });
+
     const totalLessons = filteredLessonProgress.length;
 
     const completedLessons = filteredLessonProgress.filter(
         (lesson) => lesson.is_completed
     ).length;
 
-    // Progress percentage
     const lessonPercentage = totalLessons > 0
         ? (completedLessons / totalLessons) * 100
         : 0;
 
-    // Dynamic progress heading
+    // Chart data.
+    const chartData = [...sortedQuizAttempts]
+        .reverse()
+        .map((attempt, index) => ({
+            attempt: `Attempt ${index + 1}`,
+            score: Number(attempt.percentage || 0),
+            quiz: attempt.quiz_name,
+            date: attempt.attempted_at
+                ? new Date(attempt.attempted_at).toLocaleString()
+                : "N/A"
+        }));
+
     const progressHeading =
         selectedSubject === "All" && selectedLevel === "All"
             ? "All Subjects and Levels"
@@ -225,7 +237,6 @@ function PerformanceReports() {
                     ? `${selectedSubject} - All Levels`
                     : `${selectedSubject} - ${selectedLevel}`;
 
-    // Loading screen
     if (loading) {
         return (
             <div className="dashboard-container">
@@ -234,12 +245,10 @@ function PerformanceReports() {
         );
     }
 
-    // Error screen
     if (error) {
         return (
             <div className="dashboard-container">
                 <h2>{error}</h2>
-
                 <button onClick={() => navigate("/dashboard")}>
                     Back to Dashboard
                 </button>
@@ -250,7 +259,6 @@ function PerformanceReports() {
     return (
         <div className="dashboard-container">
 
-            {/* Navbar */}
             <nav className="dashboard-navbar">
                 <h2>InterviewMate</h2>
 
@@ -267,7 +275,7 @@ function PerformanceReports() {
                     Track your learning progress and quiz performance.
                 </p>
 
-                {/* Subject and Level Filters */}
+                {/* Filters */}
                 <section className="dashboard-card report-filters">
 
                     <h2>🔍 Filter Performance</h2>
@@ -294,9 +302,7 @@ function PerformanceReports() {
                                 <option value="JavaScript">JavaScript</option>
                                 <option value="React.js">React.js</option>
                                 <option value="Django">Django</option>
-                                <option value="Software Testing">
-                                    Software Testing
-                                </option>
+                                <option value="Software Testing">Software Testing</option>
                             </select>
                         </div>
 
@@ -322,7 +328,7 @@ function PerformanceReports() {
                     </div>
                 </section>
 
-                {/* Quiz Summary Cards */}
+                {/* Quiz Summary */}
                 <div className="dashboard-grid">
 
                     <div className="dashboard-card">
@@ -353,10 +359,7 @@ function PerformanceReports() {
                     <div className="dashboard-card">
                         <h2>📚</h2>
                         <h3>Completed Lessons</h3>
-
-                        <h2>
-                            {completedLessons} / {totalLessons}
-                        </h2>
+                        <h2>{completedLessons} / {totalLessons}</h2>
                     </div>
 
                 </div>
@@ -393,10 +396,9 @@ function PerformanceReports() {
                         </div>
 
                     </div>
-
                 </section>
 
-                {/* Dynamic Learning Progress */}
+                {/* Learning Progress */}
                 <section className="dashboard-card">
 
                     <h2>📚 {progressHeading} Learning Progress</h2>
@@ -437,7 +439,7 @@ function PerformanceReports() {
 
                 </section>
 
-                {/* Quiz Score History Chart */}
+                {/* Quiz Score Chart */}
                 <section className="dashboard-card">
 
                     <h2>📈 Quiz Score History</h2>
@@ -449,8 +451,8 @@ function PerformanceReports() {
                     ) : (
                         <>
                             <p>
-                                Showing {chartData.length} quiz attempts
-                                from oldest to newest.
+                                Showing {chartData.length} quiz and practice
+                                test attempts from oldest to newest.
                             </p>
 
                             <div
@@ -471,7 +473,6 @@ function PerformanceReports() {
                                             bottom: 65
                                         }}
                                     >
-
                                         <CartesianGrid
                                             strokeDasharray="3 3"
                                             stroke="#334155"
@@ -550,6 +551,7 @@ function PerformanceReports() {
                                 <thead>
                                     <tr>
                                         <th>Quiz Name</th>
+                                        <th>Type</th>
                                         <th>Subject</th>
                                         <th>Level</th>
                                         <th>Score</th>
@@ -562,7 +564,8 @@ function PerformanceReports() {
                                     {sortedQuizAttempts.map((attempt) => (
                                         <tr key={attempt.id}>
 
-                                            <td>{attempt.quiz_name}</td>
+                                            <td>{attempt.quiz_name || "Learning Quiz"}</td>
+                                            <td>{attempt.attempt_type}</td>
                                             <td>{attempt.subject}</td>
                                             <td>{attempt.level}</td>
 
@@ -571,13 +574,15 @@ function PerformanceReports() {
                                             </td>
 
                                             <td>
-                                                {Number(attempt.percentage).toFixed(1)}%
+                                                {Number(attempt.percentage || 0).toFixed(1)}%
                                             </td>
 
                                             <td>
-                                                {new Date(
-                                                    attempt.attempted_at
-                                                ).toLocaleString()}
+                                                {attempt.attempted_at
+                                                    ? new Date(
+                                                        attempt.attempted_at
+                                                    ).toLocaleString()
+                                                    : "N/A"}
                                             </td>
 
                                         </tr>
@@ -632,7 +637,7 @@ function PerformanceReports() {
                                             </td>
 
                                             <td>
-                                                {Number(session.percentage).toFixed(1)}%
+                                                {Number(session.percentage || 0).toFixed(1)}%
                                             </td>
 
                                             <td>
